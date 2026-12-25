@@ -3,299 +3,196 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>PriceHK 建站方案展示</title>
+  <title>GlowHK 示範小店｜PriceHK 皇牌接單餐 HK$3,980 樣板</title>
   <style>
     :root {
-      --bg: #0f172a;
-      --card: #111827;
-      --text: #f8fafc;
-      --muted: #94a3b8;
-      --accent: #f59e0b;
-      --border: #1e293b;
+      --bg: #f8fafc; --surface: #ffffff; --text: #0f172a; --muted: #64748b;
+      --accent: #0ea5e9; --sale: #ef4444; --wa: #16a34a; --border: #e2e8f0;
     }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "PingFang HK", "Noto Sans TC", sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.6;
-    }
-    .wrap { max-width: 920px; margin: 0 auto; padding: 24px 16px 56px; }
-    .topbar {
-      display: flex; justify-content: space-between; align-items: center;
-      gap: 12px; margin-bottom: 24px; flex-wrap: wrap;
-    }
-    .brand { font-weight: 700; font-size: 1.1rem; }
-    .lang-group { display: flex; gap: 6px; }
-    .lang-btn {
-      background: transparent; color: var(--text); border: 1px solid var(--border);
-      padding: 6px 12px; border-radius: 8px; cursor: pointer; font-size: 0.9rem;
-    }
-    .lang-btn.active { background: var(--accent); color: #0f172a; border-color: var(--accent); font-weight: 700; }
-    .card {
-      background: var(--card); border: 1px solid var(--border);
-      border-radius: 16px; padding: 24px;
-    }
-    .badge {
-      display: inline-block; background: rgba(245, 158, 11, 0.16); color: var(--accent);
-      padding: 4px 10px; border-radius: 999px; font-size: 0.82rem; font-weight: 600;
-    }
-    .price { font-size: 2.2rem; font-weight: 800; margin: 10px 0 4px; color: var(--accent); }
-    .meta { color: var(--muted); font-size: 0.95rem; margin-bottom: 18px; }
-    ul { margin: 0 0 22px; padding-left: 20px; }
-    li { margin-bottom: 8px; }
-    .cta {
-      display: inline-block; text-decoration: none; background: var(--accent);
-      color: #0f172a; font-weight: 700; padding: 12px 20px; border-radius: 10px;
-    }
-    .note {
-      margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--border);
-      color: var(--muted); font-size: 0.88rem;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: -apple-system, BlinkMacSystemFont, "PingFang HK", "Noto Sans TC", sans-serif; background: var(--bg); color: var(--text); padding-bottom: 90px; }
+    .demo-banner { background: #0f172a; color: #f8fafc; font-size: 0.82rem; text-align: center; padding: 8px 12px; }
+    .demo-banner span { color: #fbbf24; font-weight: 700; }
+    header { position: sticky; top: 0; z-index: 20; background: rgba(255,255,255,0.96); border-bottom: 1px solid var(--border); }
+    .nav { max-width: 1080px; margin: 0 auto; padding: 12px 16px; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+    .brand { font-size: 1.15rem; font-weight: 800; }
+    .brand .pop { background: #fef3c7; color: #b45309; font-size: 0.72rem; padding: 3px 8px; border-radius: 999px; margin-left: 6px; vertical-align: middle; }
+    .lang-toggle { display: flex; border: 1px solid var(--border); border-radius: 999px; overflow: hidden; }
+    .lang-btn { border: none; background: transparent; padding: 5px 12px; font-size: 0.85rem; cursor: pointer; color: var(--muted); font-weight: 600; }
+    .lang-btn.active { background: var(--text); color: #fff; }
+    .wrap { max-width: 1080px; margin: 0 auto; padding: 20px 16px; }
+    .hero { text-align: center; padding: 18px 0 12px; }
+    .hero h1 { font-size: 1.7rem; font-weight: 800; margin-bottom: 8px; }
+    .hero p { color: var(--muted); font-size: 0.94rem; max-width: 640px; margin: 0 auto 14px; }
+    .sheet-note { display: inline-block; background: #e0f2fe; color: #0369a1; font-size: 0.8rem; font-weight: 600; padding: 5px 12px; border-radius: 999px; }
+    .filters { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin: 20px 0; }
+    .filter-btn { border: 1px solid var(--border); background: var(--surface); padding: 7px 16px; border-radius: 999px; font-size: 0.88rem; font-weight: 600; cursor: pointer; color: var(--muted); }
+    .filter-btn.active { background: var(--text); color: #fff; border-color: var(--text); }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 16px; }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; overflow: hidden; display: flex; flex-direction: column; position: relative; }
+    .tag { position: absolute; top: 10px; left: 10px; font-size: 0.72rem; font-weight: 700; padding: 3px 8px; border-radius: 6px; color: #fff; }
+    .tag.sale { background: var(--sale); }
+    .tag.out { background: #64748b; }
+    .thumb { height: 140px; background: linear-gradient(135deg, #e0f2fe, #f8fafc); display: flex; align-items: center; justify-content: center; font-size: 2.3rem; }
+    .card-body { padding: 14px; flex: 1; display: flex; flex-direction: column; }
+    .card-title { font-size: 1rem; font-weight: 700; margin-bottom: 4px; }
+    .card-desc { font-size: 0.82rem; color: var(--muted); margin-bottom: 10px; flex: 1; }
+    .price-row { display: flex; align-items: baseline; gap: 8px; margin-bottom: 10px; }
+    .price { font-size: 1.15rem; font-weight: 800; }
+    .old-price { font-size: 0.82rem; color: var(--muted); text-decoration: line-through; }
+    .add-btn { border: none; background: var(--text); color: #fff; font-weight: 700; font-size: 0.88rem; padding: 9px; border-radius: 8px; cursor: pointer; }
+    .add-btn:disabled { background: #cbd5e1; cursor: not-allowed; }
+    .cart-bar { position: fixed; bottom: 0; left: 0; right: 0; background: #0f172a; color: #fff; padding: 12px 16px; display: flex; justify-content: center; z-index: 30; }
+    .cart-inner { width: 100%; max-width: 1080px; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+    .cart-wa { background: var(--wa); color: #fff; text-decoration: none; font-weight: 700; padding: 10px 18px; border-radius: 999px; font-size: 0.92rem; white-space: nowrap; }
+    footer { text-align: center; color: var(--muted); font-size: 0.82rem; padding: 24px 16px 12px; border-top: 1px solid var(--border); margin-top: 28px; }
   </style>
 </head>
 <body>
-  <div class="wrap">
-    <div class="topbar">
-      <div class="brand">PriceHK × AI Lab HK</div>
-      <div class="lang-group" id="langGroup">
+  <div class="demo-banner" id="demoBanner"></div>
+  <header>
+    <div class="nav">
+      <div class="brand">GlowHK Beauty <span class="pop" id="popTag">最受歡迎 HK$3,980 樣板</span></div>
+      <div class="lang-toggle">
         <button class="lang-btn active" data-lang="zh">繁</button>
-        <button class="lang-btn" data-lang="cn">簡</button>
         <button class="lang-btn" data-lang="en">EN</button>
       </div>
     </div>
+  </header>
 
-    <main class="card">
-      <span class="badge" id="badgeText"></span>
-      <h1 id="planTitle" style="margin:12px 0 0;font-size:1.6rem;"></h1>
-      <div class="price" id="planPrice"></div>
-      <div class="meta" id="planDelivery"></div>
-      <ul id="featureList"></ul>
-      <a class="cta" id="ctaBtn" target="_blank" rel="noopener"></a>
-      <div class="note" id="complianceNote"></div>
-    </main>
+  <main class="wrap">
+    <section class="hero">
+      <h1 id="heroTitle"></h1>
+      <p id="heroDesc"></p>
+      <div class="sheet-note" id="sheetNote"></div>
+    </section>
+
+    <div class="filters" id="filterBar"></div>
+    <div class="grid" id="productGrid"></div>
+
+    <footer id="footerText"></footer>
+  </main>
+
+  <div class="cart-bar">
+    <div class="cart-inner">
+      <div id="cartSummary"></div>
+      <a class="cart-wa" id="cartWaBtn" target="_blank" rel="noopener"></a>
+    </div>
   </div>
 
   <script>
-    // 切換三個預覽頁時，只需改 tierKey 為 "1880" | "3980" | "7880" | "10880"
-    const TIER_KEY = "1880";
     const WHATSAPP_PHONE = "85200000000";
+    let lang = "zh";
+    let activeCat = "all";
+    const cart = {};
 
-    const PLANS = {
-      "1880": {
-        price: "HK$2,180",
-        zh: {
-          badge: "輕量起步餐",
-          title: "一頁式接單與比價展示",
-          delivery: "交付時間：5–10 個工作天",
-          features: [
-            "一頁式 RWD 響應式網站（繁 / EN 介面切換）",
-            "最多 15 款商品展示＋一鍵 WhatsApp 落單",
-            "靜態前端交付（不綁死封閉後台，可取回原始碼）",
-            "簽署授權免費收錄 PriceHK 基礎比價池",
-            "包 1 次整體微調"
-          ],
-          cta: "WhatsApp 查詢此方案",
-          wa: "你好，我想查詢 PriceHK 輕量起步餐（HK$2,180，5–10 個工作天）。"
-        },
-        cn: {
-          badge: "轻量起步餐",
-          title: "一页式接单与比价展示",
-          delivery: "交付时间：5–10 个工作日",
-          features: [
-            "一页式 RWD 响应式网站（繁 / EN 界面切换）",
-            "最多 15 款商品展示＋一键 WhatsApp 下单",
-            "静态前端交付（不绑定封闭后台，可取回源码）",
-            "签署授权免费收录 PriceHK 基础比价池",
-            "包 1 次整体微调"
-          ],
-          cta: "WhatsApp 咨询此方案",
-          wa: "你好，我想咨询 PriceHK 轻量起步餐（HK$2,180，5–10 个工作日）。"
-        },
-        en: {
-          badge: "Starter Plan",
-          title: "One-Page Order & Price Showcase",
-          delivery: "Delivery: 5–10 business days",
-          features: [
-            "Responsive one-page site (ZH / EN UI toggle)",
-            "Up to 15 items + one-tap WhatsApp ordering",
-            "Static frontend delivery (no locked CMS, source exportable)",
-            "Eligible for PriceHK base listing with authorization",
-            "Includes 1 revision round"
-          ],
-          cta: "Inquire on WhatsApp",
-          wa: "Hi, I'd like to inquire about PriceHK Starter (HK$2,180, 5–10 business days)."
-        }
+    const UI = {
+      zh: {
+        banner: '<span>LIVE DEMO 樣板</span>｜皇牌接單餐 HK$3,980（15 個工作天內）：多分類篩選＋特價/缺貨標籤＋購物車式 WhatsApp 清單＋Google Sheets 改價表',
+        pop: "最受歡迎 HK$3,980 樣板",
+        heroTitle: "分類選購＋一鍵生成 WhatsApp 落單清單",
+        heroDesc: "客人可按分類篩選並加入多件貨品，系統自動計算總價並帶清單飛去 WhatsApp。店舖用手機改 Google Sheets 即可同步價格。",
+        sheetNote: "支援最多 50 款商品 · 可串接 Google Sheets 自動改價",
+        cats: { all: "全部", skincare: "護膚精華", cleanse: "潔面卸妝", mask: "面膜護理" },
+        sale: "特價", out: "暫時缺貨", add: "加入清單", outBtn: "補貨中",
+        cartEmpty: "已選 0 件｜HK$0",
+        cartBtn: "WhatsApp 傳送清單",
+        footer: "PriceHK × AI Lab HK「皇牌接單餐（HK$3,980）」示範樣板｜收錄 PriceHK 區域比價池＋帶參跳轉｜不代收貨款｜直客 0 抽佣"
       },
-      "3980": {
-        price: "HK$3,980",
-        zh: {
-          badge: "皇牌接單餐 · 最受歡迎",
-          title: "分類篩選、購物車清單與改價表",
-          delivery: "交付時間：15 個工作天內",
-          features: [
-            "多分類／篩選展示＋繁 / EN 全站切換",
-            "最多 50 款商品＋購物車式 WhatsApp 落單清單",
-            "Google Sheets 簡易改價表同步",
-            "收錄 PriceHK 區域比價池＋帶參跳轉按鈕",
-            "包 2 次微調及 1 個月改價支援"
-          ],
-          cta: "WhatsApp 查詢此方案",
-          wa: "你好，我想查詢 PriceHK 皇牌接單餐（HK$3,980，15 個工作天內）。"
-        },
-        cn: {
-          badge: "皇牌接单餐 · 最受欢迎",
-          title: "分类筛选、购物车清单与改价表",
-          delivery: "交付时间：15 个工作日内",
-          features: [
-            "多分类／筛选展示＋繁 / EN 全站切换",
-            "最多 50 款商品＋购物车式 WhatsApp 下单清单",
-            "Google Sheets 简易改价表同步",
-            "收录 PriceHK 区域比价池＋带参跳转按钮",
-            "包 2 次微调及 1 个月改价支援"
-          ],
-          cta: "WhatsApp 咨询此方案",
-          wa: "你好，我想咨询 PriceHK 皇牌接单餐（HK$3,980，15 个工作日内）。"
-        },
-        en: {
-          badge: "Popular Order Plan",
-          title: "Category Filter, Cart List & Sheet Sync",
-          delivery: "Delivery: within 15 business days",
-          features: [
-            "Multi-category filtering + ZH / EN full-site toggle",
-            "Up to 50 items + cart-style WhatsApp order list",
-            "Google Sheets price-update sync",
-            "PriceHK regional pool + attributed redirect link",
-            "Includes 2 revisions & 1-month pricing support"
-          ],
-          cta: "Inquire on WhatsApp",
-          wa: "Hi, I'd like to inquire about PriceHK Popular (HK$3,980, within 15 business days)."
-        }
-      },
-      "7880": {
-        price: "HK$7,880",
-        zh: {
-          badge: "品牌擴展餐",
-          title: "多頁架構、三語切換與區域推薦",
-          delivery: "交付時間：15 個工作天內",
-          features: [
-            "多頁式架構（約 5–8 頁）＋繁 / 簡 / EN 三語切換",
-            "最多 120 款商品＋進階留貨／倒數模組",
-            "Google Sheets 自動同步＋基礎追蹤",
-            "PriceHK 區域推薦位（首 3 個月）",
-            "包 3 次微調及 2 個月技術支援"
-          ],
-          cta: "WhatsApp 查詢此方案",
-          wa: "你好，我想查詢 PriceHK 品牌擴展餐（HK$7,880，15 個工作天內）。"
-        },
-        cn: {
-          badge: "品牌扩展餐",
-          title: "多页架构、三语切换与区域推荐",
-          delivery: "交付时间：15 个工作日内",
-          features: [
-            "多页式架构（约 5–8 页）＋繁 / 简 / EN 三语切换",
-            "最多 120 款商品＋进阶留货／倒数模块",
-            "Google Sheets 自动同步＋基础追踪",
-            "PriceHK 区域推荐位（首 3 个月）",
-            "包 3 次微调及 2 个月技术支援"
-          ],
-          cta: "WhatsApp 咨询此方案",
-          wa: "你好，我想咨询 PriceHK 品牌扩展餐（HK$7,880，15 个工作日内）。"
-        },
-        en: {
-          badge: "Growth Brand Plan",
-          title: "Multi-Page, Tri-Lingual & Featured Slot",
-          delivery: "Delivery: within 15 business days",
-          features: [
-            "Multi-page structure (~5–8 pages) + ZH/CN/EN toggle",
-            "Up to 120 items + reservation & countdown modules",
-            "Google Sheets auto-sync + baseline tracking",
-            "PriceHK regional spotlight (first 3 months)",
-            "Includes 3 revisions & 2-month support"
-          ],
-          cta: "Inquire on WhatsApp",
-          wa: "Hi, I'd like to inquire about PriceHK Growth (HK$7,880, within 15 business days)."
-        }
-      },
-      "10880": {
-        price: "HK$10,880",
-        zh: {
-          badge: "旗艦導流餐",
-          title: "多門市庫存、GA4 追蹤與短片選品池",
-          delivery: "交付時間：1 個月內",
-          features: [
-            "多頁式架構（約 8–12 頁）＋三語 SEO Meta",
-            "最多 250 款商品＋多門市庫存狀態顯示",
-            "GA4／帶參跳轉追蹤＋活動 Landing Page",
-            "PriceHK 優先推薦位＋優先納入短片選品池",
-            "包 4 次微調及 3 個月優先技術支援"
-          ],
-          cta: "WhatsApp 查詢此方案",
-          wa: "你好，我想查詢 PriceHK 旗艦導流餐（HK$10,880，1 個月內）。"
-        },
-        cn: {
-          badge: "旗舰导流餐",
-          title: "多门店库存、GA4 追踪与短视频选品池",
-          delivery: "交付时间：1 个月内",
-          features: [
-            "多页式架构（约 8–12 页）＋三语 SEO Meta",
-            "最多 250 款商品＋多门店库存状态显示",
-            "GA4／带参跳转追踪＋活动 Landing Page",
-            "PriceHK 优先推荐位＋优先纳入短视频选品池",
-            "包 4 次微调及 3 个月优先技术支援"
-          ],
-          cta: "WhatsApp 咨询此方案",
-          wa: "你好，我想咨询 PriceHK 旗舰导流餐（HK$10,880，1 个月内）。"
-        },
-        en: {
-          badge: "Flagship Plan",
-          title: "Multi-Store Stock, GA4 & Creator Pool",
-          delivery: "Delivery: within 1 month",
-          features: [
-            "Multi-page (~8–12 pages) + tri-lingual SEO meta",
-            "Up to 250 items + multi-branch stock status",
-            "GA4 / attribution tracking + campaign landing page",
-            "Priority PriceHK slot + short-video selection pool",
-            "Includes 4 revisions & 3-month priority support"
-          ],
-          cta: "Inquire on WhatsApp",
-          wa: "Hi, I'd like to inquire about PriceHK Flagship (HK$10,880, within 1 month)."
-        }
+      en: {
+        banner: '<span>LIVE DEMO</span>｜Popular Order Plan HK$3,980 (15 business days): Category Filter + Tags + WhatsApp Cart List + Google Sheets Sync',
+        pop: "Most Popular HK$3,980 Demo",
+        heroTitle: "Filter, Add to List & Send Order via WhatsApp",
+        heroDesc: "Customers pick multiple items and send one tidy order list with total price straight to your WhatsApp. Update prices anytime via Google Sheets.",
+        sheetNote: "Up to 50 items · Google Sheets live price-sync ready",
+        cats: { all: "All", skincare: "Skincare", cleanse: "Cleansers", mask: "Masks" },
+        sale: "SALE", out: "SOLD OUT", add: "Add to List", outBtn: "Out of Stock",
+        cartEmpty: "0 items | HK$0",
+        cartBtn: "Send List on WhatsApp",
+        footer: "PriceHK × AI Lab HK Popular Plan (HK$3,980) Demo | PriceHK regional pool + attributed link | No payment custody | 0% direct commission"
       }
     };
 
-    const NOTES = {
-      zh: "合規聲明：不代收商戶貨款；商戶官網／原有直客 0 抽佣；僅經 PriceHK 帶參跳轉或合作活動按約定計費。",
-      cn: "合规声明：不代收商户货款；商户官网／原有直客 0 抽佣；仅经 PriceHK 带参跳转或合作活动按约定计费。",
-      en: "Compliance: No payment custody; 0% commission on direct merchant sales; attribution applies only to tracked PriceHK referrals."
-    };
+    const PRODUCTS = [
+      { id: "p1", cat: "skincare", emoji: "🧴", price: 108, old: 128, tag: "sale", zh: ["保濕修復精華 30ml", "深層補水、敏弱肌適用"], en: ["Hydrating Repair Serum 30ml", "Deep hydration, gentle"] },
+      { id: "p2", cat: "cleanse", emoji: "🫧", price: 75, old: null, tag: "", zh: ["氨基酸潔面泡 150ml", "溫和潔淨唔緊繃"], en: ["Amino Cleansing Foam 150ml", "Gentle non-stripping cleanse"] },
+      { id: "p3", cat: "mask", emoji: "🎭", price: 80, old: 98, tag: "sale", zh: ["舒緩補水面膜 (10片裝)", "日常急救保濕"], en: ["Soothing Sheet Mask (10pcs)", "Daily hydration boost"] },
+      { id: "p4", cat: "skincare", emoji: "☀️", price: 115, old: null, tag: "out", zh: ["清爽水感防曬 SPF50+", "不泛白、適合香港天氣"], en: ["Lightweight Sunscreen SPF50+", "No white cast"] },
+      { id: "p5", cat: "cleanse", emoji: "💧", price: 98, old: null, tag: "", zh: ["玻尿酸卸妝水 200ml", "低敏溫和清潔"], en: ["Micellar Water 200ml", "Gentle makeup remover"] },
+      { id: "p6", cat: "mask", emoji: "✨", price: 138, old: 168, tag: "sale", zh: ["熬夜亮白塗抹面膜", "改善暗沉氣色"], en: ["Brightening Wash-off Mask", "Revives dull skin"] }
+    ];
 
-    function render(lang) {
-      const plan = PLANS[TIER_KEY] || PLANS["1880"];
-      const copy = plan[lang] || plan.zh;
-      document.getElementById("badgeText").textContent = copy.badge;
-      document.getElementById("planTitle").textContent = copy.title;
-      document.getElementById("planPrice").textContent = plan.price;
-      document.getElementById("planDelivery").textContent = copy.delivery;
-      document.getElementById("featureList").innerHTML =
-        copy.features.map((f) => `<li>${f}</li>`).join("");
-      const cta = document.getElementById("ctaBtn");
-      cta.textContent = copy.cta;
-      cta.href = `https://wa.me/${WHATSAPP_PHONE}?text=${encodeURIComponent(copy.wa)}`;
-      document.getElementById("complianceNote").textContent = NOTES[lang] || NOTES.zh;
+    function render() {
+      const t = UI[lang];
+      document.getElementById("demoBanner").innerHTML = t.banner;
+      document.getElementById("popTag").textContent = t.pop;
+      document.getElementById("heroTitle").textContent = t.heroTitle;
+      document.getElementById("heroDesc").textContent = t.heroDesc;
+      document.getElementById("sheetNote").textContent = t.sheetNote;
+      document.getElementById("footerText").textContent = t.footer;
 
-      document.querySelectorAll(".lang-btn").forEach((btn) => {
-        btn.classList.toggle("active", btn.dataset.lang === lang);
+      document.getElementById("filterBar").innerHTML = Object.entries(t.cats).map(([k, v]) =>
+        `<button class="filter-btn ${activeCat === k ? "active" : ""}" data-cat="${k}">${v}</button>`
+      ).join("");
+
+      const list = activeCat === "all" ? PRODUCTS : PRODUCTS.filter(p => p.cat === activeCat);
+      document.getElementById("productGrid").innerHTML = list.map(p => {
+        const [name, desc] = p[lang];
+        const tagHtml = p.tag === "sale" ? `<span class="tag sale">${t.sale}</span>`
+          : p.tag === "out" ? `<span class="tag out">${t.out}</span>` : "";
+        return `
+          <div class="card">
+            ${tagHtml}
+            <div class="thumb">${p.emoji}</div>
+            <div class="card-body">
+              <div class="card-title">${name}</div>
+              <div class="card-desc">${desc}</div>
+              <div class="price-row">
+                <span class="price">HK$${p.price}</span>
+                ${p.old ? `<span class="old-price">HK$${p.old}</span>` : ""}
+              </div>
+              <button class="add-btn" ${p.tag === "out" ? "disabled" : ""} data-id="${p.id}">
+                ${p.tag === "out" ? t.outBtn : t.add}
+              </button>
+            </div>
+          </div>`;
+      }).join("");
+
+      let qty = 0, total = 0, lines = [];
+      Object.entries(cart).forEach(([id, count]) => {
+        const p = PRODUCTS.find(x => x.id === id);
+        if (!p || !count) return;
+        qty += count;
+        total += p.price * count;
+        lines.push(`- ${p[lang][0]} x${count} (HK$${p.price * count})`);
       });
+      document.getElementById("cartSummary").textContent = qty
+        ? (lang === "zh" ? `已選 ${qty} 件｜總計 HK$${total}` : `${qty} items | Total HK$${total}`)
+        : t.cartEmpty;
+      const msg = qty
+        ? (lang === "zh" ? `你好，我想落單以下貨品：\n${lines.join("\n")}\n總計：HK$${total}`
+          : `Hi, I'd like to order:\n${lines.join("\n")}\nTotal: HK$${total}`)
+        : (lang === "zh" ? "你好，我想查詢 GlowHK 貨品。" : "Hi, I'd like to inquire about GlowHK products.");
+      const waBtn = document.getElementById("cartWaBtn");
+      waBtn.textContent = t.cartBtn;
+      waBtn.href = `https://wa.me/${WHATSAPP_PHONE}?text=${encodeURIComponent(msg)}`;
+
+      document.querySelectorAll(".lang-btn").forEach(b => b.classList.toggle("active", b.dataset.lang === lang));
     }
 
-    document.getElementById("langGroup").addEventListener("click", (e) => {
-      const btn = e.target.closest(".lang-btn");
-      if (btn) render(btn.dataset.lang);
+    document.querySelector(".lang-toggle").addEventListener("click", e => {
+      const b = e.target.closest(".lang-btn"); if (b) { lang = b.dataset.lang; render(); }
+    });
+    document.getElementById("filterBar").addEventListener("click", e => {
+      const b = e.target.closest(".filter-btn"); if (b) { activeCat = b.dataset.cat; render(); }
+    });
+    document.getElementById("productGrid").addEventListener("click", e => {
+      const b = e.target.closest(".add-btn"); if (!b || b.disabled) return;
+      cart[b.dataset.id] = (cart[b.dataset.id] || 0) + 1;
+      render();
     });
 
-    render("zh");
+    render();
   </script>
 </body>
 </html>
