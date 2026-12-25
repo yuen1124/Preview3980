@@ -6,56 +6,197 @@
   <title>GlowHK 示範小店｜PriceHK 皇牌接單餐 HK$3,980 樣板</title>
   <style>
     :root {
-      --bg: #f8fafc; --surface: #ffffff; --text: #0f172a; --muted: #64748b;
-      --accent: #0ea5e9; --sale: #ef4444; --wa: #16a34a; --border: #e2e8f0;
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --accent: #0284c7;
+      --sale: #dc2626;
+      --wa: #16a34a;
+      --border: #e2e8f0;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    body { font-family: -apple-system, BlinkMacSystemFont, "PingFang HK", "Noto Sans TC", sans-serif; background: var(--bg); color: var(--text); padding-bottom: 90px; }
-    .demo-banner { background: #0f172a; color: #f8fafc; font-size: 0.82rem; text-align: center; padding: 8px 12px; }
-    .demo-banner span { color: #fbbf24; font-weight: 700; }
-    header { position: sticky; top: 0; z-index: 20; background: rgba(255,255,255,0.96); border-bottom: 1px solid var(--border); }
-    .nav { max-width: 1080px; margin: 0 auto; padding: 12px 16px; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
-    .brand { font-size: 1.15rem; font-weight: 800; }
-    .brand .pop { background: #fef3c7; color: #b45309; font-size: 0.72rem; padding: 3px 8px; border-radius: 999px; margin-left: 6px; vertical-align: middle; }
-    .lang-toggle { display: flex; border: 1px solid var(--border); border-radius: 999px; overflow: hidden; }
-    .lang-btn { border: none; background: transparent; padding: 5px 12px; font-size: 0.85rem; cursor: pointer; color: var(--muted); font-weight: 600; }
-    .lang-btn.active { background: var(--text); color: #fff; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang HK", "Noto Sans TC", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding-bottom: 96px;
+      line-height: 1.5;
+    }
+    .demo-banner {
+      background: #0f172a;
+      color: #f8fafc;
+      font-size: 0.84rem;
+      text-align: center;
+      padding: 8px 14px;
+    }
+    .demo-banner strong { color: #fbbf24; }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(255, 255, 255, 0.96);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 12px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    .brand { font-size: 1.12rem; font-weight: 800; }
+    .pop {
+      background: #fef3c7;
+      color: #b45309;
+      font-size: 0.74rem;
+      padding: 3px 9px;
+      border-radius: 999px;
+      margin-left: 8px;
+      white-space: nowrap;
+    }
+    .lang-toggle {
+      display: flex;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+    .lang-btn {
+      border: 0;
+      background: transparent;
+      padding: 6px 13px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--muted);
+      cursor: pointer;
+    }
+    .lang-btn.active { background: var(--text); color: #ffffff; }
     .wrap { max-width: 1080px; margin: 0 auto; padding: 20px 16px; }
-    .hero { text-align: center; padding: 18px 0 12px; }
+    .hero { text-align: center; padding: 14px 0 10px; }
     .hero h1 { font-size: 1.7rem; font-weight: 800; margin-bottom: 8px; }
-    .hero p { color: var(--muted); font-size: 0.94rem; max-width: 640px; margin: 0 auto 14px; }
-    .sheet-note { display: inline-block; background: #e0f2fe; color: #0369a1; font-size: 0.8rem; font-weight: 600; padding: 5px 12px; border-radius: 999px; }
+    .hero p { color: var(--muted); font-size: 0.95rem; max-width: 660px; margin: 0 auto 14px; }
+    .sheet-note {
+      display: inline-block;
+      background: #e0f2fe;
+      color: #0369a1;
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: 999px;
+    }
     .filters { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin: 20px 0; }
-    .filter-btn { border: 1px solid var(--border); background: var(--surface); padding: 7px 16px; border-radius: 999px; font-size: 0.88rem; font-weight: 600; cursor: pointer; color: var(--muted); }
-    .filter-btn.active { background: var(--text); color: #fff; border-color: var(--text); }
-    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 16px; }
-    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; overflow: hidden; display: flex; flex-direction: column; position: relative; }
-    .tag { position: absolute; top: 10px; left: 10px; font-size: 0.72rem; font-weight: 700; padding: 3px 8px; border-radius: 6px; color: #fff; }
+    .filter-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      padding: 7px 15px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--muted);
+      cursor: pointer;
+    }
+    .filter-btn.active { background: var(--text); color: #ffffff; border-color: var(--text); }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(235px, 1fr)); gap: 16px; }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+    }
+    .tag {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 6px;
+      color: #ffffff;
+    }
     .tag.sale { background: var(--sale); }
     .tag.out { background: #64748b; }
-    .thumb { height: 140px; background: linear-gradient(135deg, #e0f2fe, #f8fafc); display: flex; align-items: center; justify-content: center; font-size: 2.3rem; }
+    .thumb {
+      height: 136px;
+      background: linear-gradient(135deg, #e0f2fe, #f1f5f9);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.3rem;
+    }
     .card-body { padding: 14px; flex: 1; display: flex; flex-direction: column; }
     .card-title { font-size: 1rem; font-weight: 700; margin-bottom: 4px; }
-    .card-desc { font-size: 0.82rem; color: var(--muted); margin-bottom: 10px; flex: 1; }
+    .card-desc { font-size: 0.84rem; color: var(--muted); margin-bottom: 10px; flex: 1; }
     .price-row { display: flex; align-items: baseline; gap: 8px; margin-bottom: 10px; }
     .price { font-size: 1.15rem; font-weight: 800; }
     .old-price { font-size: 0.82rem; color: var(--muted); text-decoration: line-through; }
-    .add-btn { border: none; background: var(--text); color: #fff; font-weight: 700; font-size: 0.88rem; padding: 9px; border-radius: 8px; cursor: pointer; }
+    .add-btn {
+      border: 0;
+      background: var(--text);
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 0.88rem;
+      padding: 9px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
     .add-btn:disabled { background: #cbd5e1; cursor: not-allowed; }
-    .cart-bar { position: fixed; bottom: 0; left: 0; right: 0; background: #0f172a; color: #fff; padding: 12px 16px; display: flex; justify-content: center; z-index: 30; }
-    .cart-inner { width: 100%; max-width: 1080px; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
-    .cart-wa { background: var(--wa); color: #fff; text-decoration: none; font-weight: 700; padding: 10px 18px; border-radius: 999px; font-size: 0.92rem; white-space: nowrap; }
-    footer { text-align: center; color: var(--muted); font-size: 0.82rem; padding: 24px 16px 12px; border-top: 1px solid var(--border); margin-top: 28px; }
+    .cart-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: #0f172a;
+      color: #ffffff;
+      padding: 12px 16px;
+      display: flex;
+      justify-content: center;
+      z-index: 30;
+    }
+    .cart-inner {
+      width: 100%;
+      max-width: 1080px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    .cart-wa {
+      background: var(--wa);
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 700;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      white-space: nowrap;
+    }
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.84rem;
+      padding: 24px 16px 12px;
+      border-top: 1px solid var(--border);
+      margin-top: 28px;
+    }
   </style>
 </head>
 <body>
-  <div class="demo-banner" id="demoBanner"></div>
+  <div class="demo-banner">
+    <strong>LIVE DEMO 樣板</strong> · <span id="bannerText"></span>
+  </div>
+
   <header>
     <div class="nav">
-      <div class="brand">GlowHK Beauty <span class="pop" id="popTag">最受歡迎 HK$3,980 樣板</span></div>
-      <div class="lang-toggle">
-        <button class="lang-btn active" data-lang="zh">繁</button>
-        <button class="lang-btn" data-lang="en">EN</button>
+      <div class="brand">GlowHK Beauty <span class="pop" id="popTag"></span></div>
+      <div class="lang-toggle" id="langToggle">
+        <button type="button" class="lang-btn active" data-lang="zh">繁</button>
+        <button type="button" class="lang-btn" data-lang="en">EN</button>
       </div>
     </div>
   </header>
@@ -76,7 +217,7 @@
   <div class="cart-bar">
     <div class="cart-inner">
       <div id="cartSummary"></div>
-      <a class="cart-wa" id="cartWaBtn" target="_blank" rel="noopener"></a>
+      <a class="cart-wa" id="cartWaBtn" target="_blank" rel="noopener noreferrer"></a>
     </div>
   </div>
 
@@ -88,25 +229,31 @@
 
     const UI = {
       zh: {
-        banner: '<span>LIVE DEMO 樣板</span>｜皇牌接單餐 HK$3,980（15 個工作天內）：多分類篩選＋特價/缺貨標籤＋購物車式 WhatsApp 清單＋Google Sheets 改價表',
+        banner: "皇牌接單餐 HK$3,980（15 個工作天內）：多分類篩選＋特價/缺貨標籤＋購物車式 WhatsApp 清單＋Google Sheets 改價表",
         pop: "最受歡迎 HK$3,980 樣板",
         heroTitle: "分類選購＋一鍵生成 WhatsApp 落單清單",
         heroDesc: "客人可按分類篩選並加入多件貨品，系統自動計算總價並帶清單飛去 WhatsApp。店舖用手機改 Google Sheets 即可同步價格。",
         sheetNote: "支援最多 50 款商品 · 可串接 Google Sheets 自動改價",
         cats: { all: "全部", skincare: "護膚精華", cleanse: "潔面卸妝", mask: "面膜護理" },
-        sale: "特價", out: "暫時缺貨", add: "加入清單", outBtn: "補貨中",
+        sale: "特價",
+        out: "暫時缺貨",
+        add: "加入清單",
+        outBtn: "補貨中",
         cartEmpty: "已選 0 件｜HK$0",
         cartBtn: "WhatsApp 傳送清單",
         footer: "PriceHK × AI Lab HK「皇牌接單餐（HK$3,980）」示範樣板｜收錄 PriceHK 區域比價池＋帶參跳轉｜不代收貨款｜直客 0 抽佣"
       },
       en: {
-        banner: '<span>LIVE DEMO</span>｜Popular Order Plan HK$3,980 (15 business days): Category Filter + Tags + WhatsApp Cart List + Google Sheets Sync',
+        banner: "Popular Order Plan HK$3,980 (15 business days): Category Filter + Tags + WhatsApp Cart List + Google Sheets Sync",
         pop: "Most Popular HK$3,980 Demo",
         heroTitle: "Filter, Add to List & Send Order via WhatsApp",
         heroDesc: "Customers pick multiple items and send one tidy order list with total price straight to your WhatsApp. Update prices anytime via Google Sheets.",
         sheetNote: "Up to 50 items · Google Sheets live price-sync ready",
         cats: { all: "All", skincare: "Skincare", cleanse: "Cleansers", mask: "Masks" },
-        sale: "SALE", out: "SOLD OUT", add: "Add to List", outBtn: "Out of Stock",
+        sale: "SALE",
+        out: "SOLD OUT",
+        add: "Add to List",
+        outBtn: "Out of Stock",
         cartEmpty: "0 items | HK$0",
         cartBtn: "Send List on WhatsApp",
         footer: "PriceHK × AI Lab HK Popular Plan (HK$3,980) Demo | PriceHK regional pool + attributed link | No payment custody | 0% direct commission"
@@ -122,72 +269,99 @@
       { id: "p6", cat: "mask", emoji: "✨", price: 138, old: 168, tag: "sale", zh: ["熬夜亮白塗抹面膜", "改善暗沉氣色"], en: ["Brightening Wash-off Mask", "Revives dull skin"] }
     ];
 
+    function escapeText(str) {
+      return String(str).replace(/[&<>"']/g, (ch) => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      }[ch]));
+    }
+
     function render() {
       const t = UI[lang];
-      document.getElementById("demoBanner").innerHTML = t.banner;
+      document.documentElement.lang = lang === "zh" ? "zh-HK" : "en";
+      document.getElementById("bannerText").textContent = t.banner;
       document.getElementById("popTag").textContent = t.pop;
       document.getElementById("heroTitle").textContent = t.heroTitle;
       document.getElementById("heroDesc").textContent = t.heroDesc;
       document.getElementById("sheetNote").textContent = t.sheetNote;
       document.getElementById("footerText").textContent = t.footer;
 
-      document.getElementById("filterBar").innerHTML = Object.entries(t.cats).map(([k, v]) =>
-        `<button class="filter-btn ${activeCat === k ? "active" : ""}" data-cat="${k}">${v}</button>`
-      ).join("");
+      document.getElementById("filterBar").innerHTML = Object.entries(t.cats)
+        .map(([k, v]) => `<button type="button" class="filter-btn ${activeCat === k ? "active" : ""}" data-cat="${escapeText(k)}">${escapeText(v)}</button>`)
+        .join("");
 
-      const list = activeCat === "all" ? PRODUCTS : PRODUCTS.filter(p => p.cat === activeCat);
-      document.getElementById("productGrid").innerHTML = list.map(p => {
+      const list = activeCat === "all" ? PRODUCTS : PRODUCTS.filter((p) => p.cat === activeCat);
+      document.getElementById("productGrid").innerHTML = list.map((p) => {
         const [name, desc] = p[lang];
-        const tagHtml = p.tag === "sale" ? `<span class="tag sale">${t.sale}</span>`
-          : p.tag === "out" ? `<span class="tag out">${t.out}</span>` : "";
+        const tagHtml = p.tag === "sale"
+          ? `<span class="tag sale">${escapeText(t.sale)}</span>`
+          : p.tag === "out"
+            ? `<span class="tag out">${escapeText(t.out)}</span>`
+            : "";
         return `
           <div class="card">
             ${tagHtml}
-            <div class="thumb">${p.emoji}</div>
+            <div class="thumb">${escapeText(p.emoji)}</div>
             <div class="card-body">
-              <div class="card-title">${name}</div>
-              <div class="card-desc">${desc}</div>
+              <div class="card-title">${escapeText(name)}</div>
+              <div class="card-desc">${escapeText(desc)}</div>
               <div class="price-row">
                 <span class="price">HK$${p.price}</span>
                 ${p.old ? `<span class="old-price">HK$${p.old}</span>` : ""}
               </div>
-              <button class="add-btn" ${p.tag === "out" ? "disabled" : ""} data-id="${p.id}">
-                ${p.tag === "out" ? t.outBtn : t.add}
+              <button type="button" class="add-btn" ${p.tag === "out" ? "disabled" : ""} data-id="${escapeText(p.id)}">
+                ${escapeText(p.tag === "out" ? t.outBtn : t.add)}
               </button>
             </div>
           </div>`;
       }).join("");
 
-      let qty = 0, total = 0, lines = [];
+      let qty = 0;
+      let total = 0;
+      const lines = [];
       Object.entries(cart).forEach(([id, count]) => {
-        const p = PRODUCTS.find(x => x.id === id);
+        const p = PRODUCTS.find((x) => x.id === id);
         if (!p || !count) return;
         qty += count;
         total += p.price * count;
         lines.push(`- ${p[lang][0]} x${count} (HK$${p.price * count})`);
       });
+
       document.getElementById("cartSummary").textContent = qty
         ? (lang === "zh" ? `已選 ${qty} 件｜總計 HK$${total}` : `${qty} items | Total HK$${total}`)
         : t.cartEmpty;
+
       const msg = qty
-        ? (lang === "zh" ? `你好，我想落單以下貨品：\n${lines.join("\n")}\n總計：HK$${total}`
+        ? (lang === "zh"
+          ? `你好，我想落單以下貨品：\n${lines.join("\n")}\n總計：HK$${total}`
           : `Hi, I'd like to order:\n${lines.join("\n")}\nTotal: HK$${total}`)
         : (lang === "zh" ? "你好，我想查詢 GlowHK 貨品。" : "Hi, I'd like to inquire about GlowHK products.");
+
       const waBtn = document.getElementById("cartWaBtn");
       waBtn.textContent = t.cartBtn;
       waBtn.href = `https://wa.me/${WHATSAPP_PHONE}?text=${encodeURIComponent(msg)}`;
 
-      document.querySelectorAll(".lang-btn").forEach(b => b.classList.toggle("active", b.dataset.lang === lang));
+      document.querySelectorAll("#langToggle .lang-btn").forEach((b) => {
+        b.classList.toggle("active", b.dataset.lang === lang);
+      });
     }
 
-    document.querySelector(".lang-toggle").addEventListener("click", e => {
-      const b = e.target.closest(".lang-btn"); if (b) { lang = b.dataset.lang; render(); }
+    document.getElementById("langToggle").addEventListener("click", (e) => {
+      const b = e.target.closest(".lang-btn");
+      if (!b) return;
+      lang = b.dataset.lang;
+      render();
     });
-    document.getElementById("filterBar").addEventListener("click", e => {
-      const b = e.target.closest(".filter-btn"); if (b) { activeCat = b.dataset.cat; render(); }
+
+    document.getElementById("filterBar").addEventListener("click", (e) => {
+      const b = e.target.closest(".filter-btn");
+      if (!b) return;
+      activeCat = b.dataset.cat;
+      render();
     });
-    document.getElementById("productGrid").addEventListener("click", e => {
-      const b = e.target.closest(".add-btn"); if (!b || b.disabled) return;
+
+    document.getElementById("productGrid").addEventListener("click", (e) => {
+      const b = e.target.closest(".add-btn");
+      if (!b || b.disabled) return;
       cart[b.dataset.id] = (cart[b.dataset.id] || 0) + 1;
       render();
     });
